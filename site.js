@@ -706,3 +706,40 @@ document.querySelectorAll('.lang-btn').forEach(a => a.addEventListener('click', 
     else if (box.hidden && e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
   });
 })();
+
+/* Burtieră „mix nou LIVE pe YouTube” (1 dec 2026). Apare sub meniu pe toate paginile,
+   în limba paginii, până la data din END. Se închide cu X (ținut minte în browser). */
+(function(){
+  const URL = "https://youtu.be/g1U_0mDXVZE";
+  const START = Date.parse("2026-12-01T19:00:00+01:00");
+  const END = Date.parse("2026-12-15T00:00:00+01:00");
+  const KEY = "promo-mix-1dec-2026";
+  const now = Date.now();
+  if (now > END) return;
+  try { if (localStorage.getItem(KEY) === "x") return; } catch(e) {}
+  const lang = (document.documentElement.lang || "da").slice(0, 2);
+  const live = now >= START;
+  const T = {
+    ro: [live ? "LIVE acum pe YouTube" : "Azi la 19:00 pe YouTube", "Noul meu mix de 1 Decembrie, DJ Radu in the Mix", "Ascultă aici", "Închide"],
+    da: [live ? "Nyt på YouTube" : "I dag kl. 19 på YouTube", "Mit nye mix til Rumæniens nationaldag", "Lyt her", "Luk"],
+    en: [live ? "Now live on YouTube" : "Today at 19:00 on YouTube", "My new Romanian National Day mix", "Listen here", "Close"]
+  }[lang] || null;
+  if (!T) return;
+  const bar = document.createElement("div");
+  bar.className = "promo-bar";
+  bar.innerHTML = '<a class="promo-bar__link" href="' + URL + '" target="_blank" rel="noopener">' +
+    '<span class="promo-bar__flag" aria-hidden="true"></span>' +
+    '<span class="promo-bar__live"><span class="promo-bar__dot" aria-hidden="true"></span>' + T[0] + '</span>' +
+    '<span class="promo-bar__text">' + T[1] + '</span>' +
+    '<span class="promo-bar__cta">' + T[2] + ' ▶</span></a>' +
+    '<button class="promo-bar__x" type="button" aria-label="' + T[3] + '">×</button>';
+  document.body.appendChild(bar);
+  const nav = document.querySelector("nav");
+  const place = () => { bar.style.top = (nav ? nav.getBoundingClientRect().height : 0) + "px"; };
+  place(); window.addEventListener("resize", place);
+  requestAnimationFrame(() => bar.classList.add("promo-bar--in"));
+  bar.querySelector(".promo-bar__x").addEventListener("click", () => {
+    bar.remove(); try { localStorage.setItem(KEY, "x"); } catch(e) {}
+  });
+  if (typeof gtag === "function") bar.querySelector("a").addEventListener("click", () => gtag("event", "promo_mix_click", {mix: "1dec2026"}));
+})();
