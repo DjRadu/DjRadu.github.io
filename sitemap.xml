@@ -926,6 +926,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://djradu.com/da/folkesangerinde-delia-maria-florea/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://djradu.com/en/folk-singer-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://djradu.com/ro/solista-muzica-populara-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://djradu.com/en/folk-singer-delia-maria-florea/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://djradu.com/en/folk-singer-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://djradu.com/ro/solista-muzica-populara-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://djradu.com/ro/solista-muzica-populara-delia-maria-florea/</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://djradu.com/en/folk-singer-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://djradu.com/ro/solista-muzica-populara-delia-maria-florea/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djradu.com/da/folkesangerinde-delia-maria-florea/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://djradu.com/da/arrangementer/korsor-18/</loc>
     <xhtml:link rel="alternate" hreflang="da" href="https://djradu.com/da/arrangementer/korsor-18/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://djradu.com/en/events/korsor-18/" />
