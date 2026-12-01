@@ -600,3 +600,109 @@ document.querySelectorAll('.lang-btn').forEach(a => a.addEventListener('click', 
   if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
   apply(pref());
 })();
+
+// Căutare pe site (1 dec 2026, cerut de Radu: lumea caută „majorat”, „botez” și nu
+// găsește prin meniu). O lupă sus (pe desktop lângă temă, pe telefon lângă meniul
+// cu liniuțe) deschide o fereastră cu un câmp; indexul (/search-index.json, făcut cu
+// ~/djradu-site-tools/build_search.py) se încarcă abia la prima deschidere.
+// Fără diacritice (botez = botéz, korsor = Korsør), cuvinte parțiale („maj” → majorat),
+// întâi paginile în limba curentă.
+(function(){
+  const root = document.documentElement, nav = document.querySelector("nav");
+  if (!nav) return;
+  const lang = ["ro", "da", "en"].includes(root.lang) ? root.lang : "en";
+  const T = {
+    ro: { open: "Caută pe site", ph: "Ce cauți? botez, majorat, nuntă…", none: "Nu am găsit nimic. Încearcă alt cuvânt sau scrie-mi direct.", other: "În alte limbi", close: "Închide", chips: ["botez", "majorat", "nuntă", "ursitoare", "manele", "recenzii", "mixuri", "Delia"] },
+    da: { open: "Søg på siden", ph: "Hvad søger du? bryllup, barnedåb, fødselsdag…", none: "Ingen resultater. Prøv et andet ord, eller skriv direkte til mig.", other: "På andre sprog", close: "Luk", chips: ["bryllup", "barnedåb", "fødselsdag", "konfirmation", "firmafest", "julefrokost", "anmeldelser", "mixtapes"] },
+    en: { open: "Search the site", ph: "What are you looking for? wedding, christening…", none: "Nothing found. Try another word, or message me directly.", other: "In other languages", close: "Close", chips: ["wedding", "christening", "birthday", "Romanian party", "Germany", "reviews", "mixes", "fairies"] }
+  }[lang];
+  const SVG_S = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+  const SVG_X = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const norm = s => (s || "").toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function makeBtn(cls){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "search-btn " + cls;
+    b.title = T.open; b.setAttribute("aria-label", T.open); b.setAttribute("aria-haspopup", "dialog");
+    b.innerHTML = SVG_S; b.addEventListener("click", open);
+    return b;
+  }
+  const desk = document.querySelector(".nav-right");
+  if (desk) desk.appendChild(makeBtn("search-btn--desk"));
+  const toggle = document.getElementById("menuToggle");
+  if (toggle) toggle.before(makeBtn("search-btn--mob"));
+
+  const box = document.createElement("div");
+  box.className = "search-box"; box.hidden = true;
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", T.open);
+  box.innerHTML = '<div class="search-panel"><div class="search-row">' + SVG_S +
+    '<input type="search" class="search-input" autocomplete="off" enterkeyhint="search" aria-label="' + esc(T.open) + '" placeholder="' + esc(T.ph) + '">' +
+    '<button type="button" class="search-close" aria-label="' + esc(T.close) + '">' + SVG_X + '</button></div>' +
+    '<div class="search-chips">' + T.chips.map(c => '<button type="button">' + esc(c) + '</button>').join("") + '</div>' +
+    '<ul class="search-results" aria-live="polite"></ul></div>';
+  document.body.appendChild(box);
+  const input = box.querySelector(".search-input"), list = box.querySelector(".search-results"), chips = box.querySelector(".search-chips");
+  let index = null, loading = null, lastFocus = null;
+
+  function load(){
+    if (index || loading) return loading;
+    loading = fetch("/search-index.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+      index = d.map(p => ({ p, t: norm(p.t), k: norm(p.k), d: norm(p.d), b: norm(p.b) }));
+      if (input.value) run();
+    }).catch(() => { loading = null; });
+    return loading;
+  }
+  function score(e, words){
+    let s = 0;
+    for (const w of words) {
+      const re = new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      let ws = 0;
+      if (re.test(e.t)) ws += 10;
+      if (re.test(e.k)) ws += 5;
+      if (re.test(e.d)) ws += 3;
+      if (re.test(e.b)) ws += 1;
+      if (!ws) return 0;
+      s += ws;
+    }
+    return s;
+  }
+  function row(p, q){
+    let snip = p.d || p.b.slice(0, 140);
+    const i = q ? norm(p.b).indexOf(q.split(" ")[0]) : -1;
+    if (i > 40 && !norm(p.d).includes(q.split(" ")[0])) snip = "… " + p.b.slice(i - 30, i + 120) + " …";
+    return '<li><a href="' + esc(p.u) + '"><span class="search-t">' + esc(p.t) + '</span><span class="search-d">' + esc(snip) + '</span></a></li>';
+  }
+  function run(){
+    const q = norm(input.value).trim();
+    chips.hidden = !!q;
+    if (!q) { list.innerHTML = ""; return; }
+    if (!index) { load(); return; }
+    const words = q.split(/\s+/).filter(Boolean);
+    const hits = index.map(e => ({ e, s: score(e, words) })).filter(x => x.s).sort((a, b) => b.s - a.s);
+    const mine = hits.filter(x => x.e.p.l === lang).slice(0, 8), rest = hits.filter(x => x.e.p.l !== lang).slice(0, mine.length ? 3 : 6);
+    if (!hits.length) { list.innerHTML = '<li class="search-none">' + esc(T.none) + '</li>'; return; }
+    list.innerHTML = mine.map(x => row(x.e.p, q)).join("") + (rest.length ? '<li class="search-other">' + esc(T.other) + '</li>' + rest.map(x => row(x.e.p, q)).join("") : "");
+  }
+  function open(){
+    lastFocus = document.activeElement;
+    if (typeof closeMenu === "function") closeMenu();
+    box.hidden = false; lockBodyScroll(); load();
+    setTimeout(() => input.focus(), 30);
+  }
+  function close(){
+    box.hidden = true; unlockBodyScroll();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  input.addEventListener("input", run);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") { const a = list.querySelector("a"); if (a) location.href = a.href; }
+  });
+  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { input.value = b.textContent; run(); input.focus(); } });
+  box.querySelector(".search-close").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.addEventListener("keydown", e => {
+    if (!box.hidden && e.key === "Escape") close();
+    else if (box.hidden && e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+  });
+})();

@@ -371,3 +371,29 @@ nav a,.lang-btn{white-space:nowrap;}
 /* Pagina de mulțumire rămâne o fereastră întunecată și pe tema luminoasă; politica are titluri albe scrise direct în HTML. */
 html[data-theme="light"] .popup{--text:#ffffff;--gray:#c9c9c9;--blue:#00d9ff;--blue-dark:#0099ff;--border:rgba(0,217,255,.15);color:#fff;}
 html[data-theme="light"] .lang strong[style="color:#fff;"]{color:var(--text) !important;}
+.search-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;}
+.search-btn:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 0 10px rgba(0,217,255,.3);}
+.search-btn--mob{display:none;width:46px;height:46px;margin-left:auto;margin-right:12px;color:#fff;}
+@media(max-width:1229px){.search-btn--mob{display:inline-flex;}}
+.search-box{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:80px 16px 16px;}
+.search-box[hidden]{display:none;}
+.search-panel{width:100%;max-width:640px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--border);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);overflow:hidden;}
+.search-row{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-bottom:1px solid var(--border);color:var(--blue);}
+.search-input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:1.05rem;padding:8px 0;}
+.search-input::-webkit-search-cancel-button{display:none;}
+.search-close{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--gray);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.search-close:hover{color:var(--blue);}
+.search-chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;}
+.search-chips[hidden]{display:none;}
+.search-chips button{border:1.5px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;cursor:pointer;transition:.2s;}
+.search-chips button:hover{border-color:var(--blue);color:var(--blue);}
+.search-results{list-style:none;margin:0;padding:6px;overflow-y:auto;}
+.search-results:empty{display:none;}
+.search-results a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--text);}
+.search-results a:hover,.search-results a:focus{background:rgba(0,217,255,.08);outline:0;}
+.search-t{display:block;font-weight:700;margin-bottom:3px;}
+.search-d{display:block;color:var(--gray);font-size:.88rem;line-height:1.5;}
+.search-none,.search-other{padding:12px 14px;color:var(--gray);font-size:.88rem;}
+.search-other{text-transform:uppercase;letter-spacing:1px;font-size:.75rem;padding-top:16px;}
+html[data-theme="light"] .search-btn--mob{color:var(--text);}
+html[data-theme="light"] .search-panel{box-shadow:0 20px 50px rgba(16,32,64,.2);}
