@@ -361,6 +361,16 @@ function loadAnalytics(){
   document.head.appendChild(gtagScript);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
+  // Consent Mode v2: alt er afvist som standard, og vi giver kun lov her,
+  // fordi loadAnalytics() kun kaldes, efter at brugeren har trykket "Accepter alle".
+  gtag('consent', 'default', {
+    ad_storage: 'denied', analytics_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  gtag('consent', 'update', {
+    ad_storage: 'granted', analytics_storage: 'granted',
+    ad_user_data: 'granted', ad_personalization: 'granted'
+  });
   gtag('js', new Date());
   gtag('config', 'G-E1P3WG6YHH');
   // Google Ads: samme gtag.js-bibliotek som ovenfor, bare en destination
