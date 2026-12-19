@@ -289,6 +289,11 @@ footer{padding:48px 20px 36px;text-align:center;border-top:1px solid var(--borde
 .yt-facade:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;}
 .yt-videos{display:grid;gap:32px;max-width:960px;margin:0 auto;}
 .yt-caption{text-align:center;color:var(--gray);line-height:1.7;margin:14px 0 0;}
+.mc-embed{text-align:center;margin:12px 0 0;}
+.mc-facade{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);border:1px solid var(--gray);border-radius:999px;padding:8px 18px;font:inherit;font-size:.9rem;cursor:pointer;}
+.mc-facade:hover,.mc-facade:focus-visible{border-color:var(--blue);color:var(--blue);}
+.mc-note{display:block;color:var(--gray);font-size:.75rem;opacity:.8;margin-top:6px;}
+.mc-embed iframe{display:block;width:100%;border:0;}
 .yt-note{text-align:center;color:var(--gray);font-size:.8rem;opacity:.8;margin:10px 0 0;}
 
 /* Homepage: hero cu poză + banda „La pupitru” */

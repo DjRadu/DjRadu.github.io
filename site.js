@@ -248,6 +248,20 @@ document.querySelectorAll(".yt-embed").forEach(box => {
     box.replaceChildren(f);
   });
 });
+// Mixcloud: click-to-load, like YouTube. No request to Mixcloud until pressed.
+document.querySelectorAll(".mc-embed").forEach(box => {
+  const btn = box.querySelector(".mc-facade");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&autoplay=1&feed=" + box.dataset.mcFeed;
+    f.title = btn.getAttribute("aria-label") || "DJ Radu Mixcloud";
+    f.allow = "encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share";
+    f.width = "100%"; f.height = "130"; f.loading = "lazy";
+    f.style.border = "0";
+    box.replaceChildren(f);
+  });
+});
 // Sider uden galleri (fx privatlivspolitik) har ingen lightbox i DOM'en.
 if (lightbox && lightboxClose && lbPrev && lbNext) {
   lbPrev.addEventListener("click", e => { e.stopPropagation(); showGalleryImage(galleryIndex - 1); });
