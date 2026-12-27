@@ -731,33 +731,34 @@ document.querySelectorAll('.lang-btn').forEach(a => a.addEventListener('click', 
   });
 })();
 
-/* Burtieră „mix nou pe YouTube” (Moș Nicolae, 5 dec 2026). Apare sub meniu pe toate paginile,
-   în limba paginii, până la data din END. Înainte de START: „Azi de la 18:00”; în premieră: „LIVE acum”;
-   după: „Nou pe YouTube”. Se închide cu X (ținut minte în browser). */
+/* Burtieră „mix nou pe YouTube” (Program de Revelion, 27 dec 2026). Apare sub meniu pe toate paginile,
+   în limba paginii, până la data din END. Până la miezul nopții de Revelion: ora de pornire; după: „La mulți ani”.
+   Se închide cu X (ținut minte în browser). */
 (function(){
-  const URL = "https://youtu.be/9EskrDhIy1E";
-  const START = Date.parse("2026-12-05T18:00:00+01:00");
-  const LIVE_END = Date.parse("2026-12-05T18:30:00+01:00");
-  const END = Date.parse("2026-12-13T00:00:00+01:00");
-  const KEY = "promo-mix-mosnicolae-2026";
+  const URL = "https://youtu.be/bxP0gjpNX78";
+  const MIDNIGHT = Date.parse("2027-01-01T00:00:00+01:00");
+  const END = Date.parse("2027-01-08T00:00:00+01:00");
+  const KEY = "promo-mix-revelion-2027";
   const now = Date.now();
   if (now > END) return;
   try { if (localStorage.getItem(KEY) === "x") return; } catch(e) {}
   const lang = (document.documentElement.lang || "da").slice(0, 2);
-  const st = now < START ? 0 : (now < LIVE_END ? 1 : 2);
+  const st = now < MIDNIGHT ? 0 : 1;
   const T = {
-    ro: [["Azi de la 18:00 pe YouTube","LIVE acum pe YouTube","Nou pe YouTube"][st], "Mixul meu de Moș Nicolae, DJ Radu in the Mix", "Ascultă aici", "Închide"],
-    da: [["I dag kl. 18 på YouTube","LIVE nu på YouTube","Nyt på YouTube"][st], "Mit nye Sankt Nikolaj mix", "Lyt her", "Luk"],
-    en: [["Today at 18:00 on YouTube","LIVE now on YouTube","New on YouTube"][st], "My new Saint Nicholas mix", "Listen here", "Close"]
+    ro: [["Nou pe YouTube","La mulți ani 2027!"][st], ["Program de Revelion, 5 ore și jumătate. Porniți-l pe 31 dec la 20:52:35 și numărăm împreună","Programul meu de Revelion, 5 ore și jumătate de muzică"][st], "Ascultă aici", "Închide"],
+    da: [["Nyt på YouTube","Godt nytår 2027!"][st], ["Mit nytårsmix på 5½ time. Start det 31. dec. kl. 20.52.35, så tæller vi ned sammen","Mit nytårsmix, 5½ times musik"][st], "Lyt her", "Luk"],
+    en: [["New on YouTube","Happy New Year 2027!"][st], ["My 5½-hour New Year’s Eve mix. Start it on 31 Dec at 20:52:35 and we count down together","My New Year’s Eve mix, 5½ hours of music"][st], "Listen here", "Close"]
   }[lang] || null;
   if (!T) return;
   const bar = document.createElement("div");
   bar.className = "promo-bar";
+  bar.style.background = "linear-gradient(90deg,#0a1a4a,#1f4fd8 55%,#0a1a4a)";
+  bar.style.boxShadow = "0 6px 18px rgba(31,79,216,.35)";
   bar.innerHTML = '<a class="promo-bar__link" href="' + URL + '" target="_blank" rel="noopener">' +
-    '<span class="promo-bar__emoji" aria-hidden="true">🎅</span>' +
+    '<span class="promo-bar__emoji" aria-hidden="true">🎆</span>' +
     '<span class="promo-bar__live"><span class="promo-bar__dot" aria-hidden="true"></span>' + T[0] + '</span>' +
     '<span class="promo-bar__text">' + T[1] + '</span>' +
-    '<span class="promo-bar__cta">' + T[2] + ' ▶</span></a>' +
+    '<span class="promo-bar__cta" style="color:#0a1a4a">' + T[2] + ' ▶</span></a>' +
     '<button class="promo-bar__x" type="button" aria-label="' + T[3] + '">×</button>';
   document.body.appendChild(bar);
   const nav = document.querySelector("nav");
@@ -767,5 +768,5 @@ document.querySelectorAll('.lang-btn').forEach(a => a.addEventListener('click', 
   bar.querySelector(".promo-bar__x").addEventListener("click", () => {
     bar.remove(); try { localStorage.setItem(KEY, "x"); } catch(e) {}
   });
-  if (typeof gtag === "function") bar.querySelector("a").addEventListener("click", () => gtag("event", "promo_mix_click", {mix: "mosnicolae2026"}));
+  if (typeof gtag === "function") bar.querySelector("a").addEventListener("click", () => gtag("event", "promo_mix_click", {mix: "revelion2027"}));
 })();
