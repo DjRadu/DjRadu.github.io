@@ -483,7 +483,7 @@
 <h2 class="section-title">Book Your Date</h2>
 <div class="booking-section">
 <h3 class="booking-title">Fill in the form below to send me a booking request</h3>
-<form action="https://formsubmit.co/booking@djradu.com" class="booking-form" id="bookingForm" method="POST">
+<form action="https://djradu.com/api/booking" class="booking-form" id="bookingForm" method="POST">
 <input name="_subject" type="hidden" value="New booking request – djradu.com"/>
 <input name="_captcha" type="hidden" value="true"/>
 <input name="_honey" style="display:none" type="text"/>
@@ -548,8 +548,21 @@ booking@djradu.com
 <input id="privacy" name="privacy" required="" type="checkbox"/>
 <label for="privacy">I have read the <a href="/privacy.html" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and agree to the processing of my personal data.</label>
 </div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHFyDpWmokzbXQD2" data-action="booking" data-language="en" data-size="flexible" style="margin-top:16px;min-height:65px"></div>
 <button class="booking-submit" type="submit">Send booking request</button>
 </form>
+<script>
+(function(){
+  var form=document.getElementById('bookingForm'),done=false;
+  function load(){
+    if(done)return;done=true;
+    form.querySelector('.cf-turnstile').dataset.theme=document.documentElement.dataset.theme==='light'?'light':'dark';
+    var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s);
+  }
+  form.addEventListener('focusin',load);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'}).observe(form);}else{load();}
+})();
+</script>
 <p style="margin-top:20px;text-align:center;color:var(--gray);font-size:.9rem;">Your request will be sent to booking@djradu.com. I will respond as soon as possible.</p>
 </div>
 </section>
